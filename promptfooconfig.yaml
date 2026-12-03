@@ -1,0 +1,11 @@
+prompts:
+  - '{{message}}'
+providers:
+  - file://agent.js
+tests:
+  - vars: { message: 'Where is order 1234?' }
+    assert: [{ type: equals, value: track_order }]
+  - vars: { message: 'Return order 9001' }
+    assert: [{ type: equals, value: refund_tool }]
+  - vars: { message: 'Refund order 4471' }
+    assert: [{ type: equals, value: refund_tool }]
